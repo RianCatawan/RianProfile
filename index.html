@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Rian Cat-awan — Fourth-year BS Information Technology student and aspiring IT professional.">
+<title>Rian Cat-awan | IT Portfolio</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;800&display=swap">
+<style>
+:root{--bg:#222325;--alt:#1b1c1e;--card:#2d2e31;--green:#0dff72;--teal:#12d6a8;--text:#fff;--muted:#b9bbbf;--hex:polygon(25% 0,75% 0,100% 50%,75% 100%,25% 100%,0 50%)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px;color-scheme:dark}
+body{font-family:Montserrat,system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.7}
+a{color:inherit;text-decoration:none}
+.container{width:min(1120px,calc(100% - 40px));margin:auto;position:relative}
+.topbar{position:sticky;top:0;z-index:20;background:rgba(34,35,37,.94)}
+nav{min-height:76px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.brand{font-weight:800}
+.navlinks{display:flex;gap:26px;align-items:center;text-transform:uppercase;font-size:.78rem}
+.navlinks a:hover{color:var(--green)}
+.pill,.btn{display:inline-block;border:2px solid #fff;border-radius:99px;padding:10px 24px;font:600 .76rem Montserrat,sans-serif;text-transform:uppercase;background:none;color:#fff;cursor:pointer;transition:.2s}
+.pill:hover,.btn:hover{background:var(--green);border-color:var(--green);color:#101112!important}
+.menu-btn{display:none}
+section{padding:90px 0;position:relative;overflow:hidden}
+section:nth-of-type(even){background:var(--alt)}
+.hero{min-height:calc(100vh - 76px);display:grid;align-items:center}
+.hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center}
+h1{font-size:clamp(2.4rem,5.5vw,4.4rem);line-height:1.1;font-weight:300;text-transform:uppercase;margin-bottom:22px}
+h1 strong{display:block;font-weight:800}
+.lead{color:var(--muted);max-width:480px}
+.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
+.hexbg{position:absolute;right:0;top:0;width:65%;height:100%;pointer-events:none}
+.photo{position:relative;justify-self:center;width:min(380px,100%);aspect-ratio:1.15;padding:5px;background:linear-gradient(140deg,var(--green),var(--teal));clip-path:var(--hex)}
+.avatar{width:100%;height:100%;clip-path:var(--hex);background:#333438;display:grid;place-items:center;overflow:hidden;font-size:4rem;font-weight:800;color:var(--green)}
+.avatar img,.about-photo img{width:100%;height:100%;object-fit:cover;object-position:top}
+.socials{display:flex;gap:12px;margin-top:22px}
+.socials a{width:46px;height:42px;display:grid;place-items:center;background:var(--card);clip-path:var(--hex);font-size:1.15rem}
+.socials a:hover{background:var(--green);color:#101112}
+.section-head{margin-bottom:38px}
+h2{font-size:clamp(1.8rem,4vw,2.7rem);text-transform:uppercase;font-weight:800;line-height:1.2}
+h2::after{content:"";display:block;width:44px;height:38px;margin-top:12px;background:var(--green);clip-path:var(--hex);scale:.55;transform-origin:left}
+.section-head p,.card p{color:var(--muted)}
+.card{background:var(--card);padding:26px;border-radius:14px;border:1px solid transparent;transition:.2s}
+.card:hover{border-color:var(--green)}
+.two{display:grid;grid-template-columns:.8fr 1.2fr;gap:40px;align-items:center}
+.about-photo{aspect-ratio:1/1.1;width:100%;max-width:360px;background:var(--card);clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);display:grid;place-items:center}
+.stack{display:grid;gap:16px}
+.facts,.project-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.fact{border-left:3px solid var(--green);padding:6px 14px}
+.fact strong{display:block}.fact span{font-size:.8rem;color:var(--muted)}
+.skills-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.card h3{margin-bottom:10px}
+.skill-list{display:flex;flex-wrap:wrap;gap:8px}
+.skill-list span{border:1px solid #55575c;border-radius:99px;padding:4px 13px;font-size:.8rem}
+.icon{width:58px;height:50px;display:grid;place-items:center;background:var(--green);color:#101112;clip-path:var(--hex);font-size:1.4rem;margin-bottom:18px}
+small{display:block;margin-top:14px;color:var(--green)}
+input,textarea{width:100%;padding:13px 15px;background:var(--bg);border:1px solid #55575c;border-radius:8px;color:#fff;font:inherit}
+input:focus,textarea:focus{border-color:var(--green);outline:none}
+textarea{min-height:125px;resize:vertical}
+:focus-visible{outline:2px solid var(--green);outline-offset:3px}
+#map{height:340px;margin-top:20px;border-radius:14px;position:relative;z-index:0}
+footer{padding:28px 0;text-align:center;color:var(--muted);font-size:.82rem}
+@media(max-width:850px){.hero-grid,.two{grid-template-columns:1fr}.skills-grid{grid-template-columns:1fr 1fr}.hexbg{opacity:.3;width:100%}}
+@media(max-width:700px){
+.menu-btn{display:block}
+.navlinks{display:none;position:absolute;left:0;right:0;top:76px;background:var(--alt);padding:22px;flex-direction:column;align-items:flex-start}
+.navlinks.open{display:flex}
+.skills-grid,.project-grid{grid-template-columns:1fr}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+.art{position:relative;width:100%;max-width:500px;aspect-ratio:1;justify-self:end;display:grid;place-items:center}
+.art .hexbg{position:absolute;inset:0;width:100%;height:100%;opacity:1}
+.art .photo{width:80%}
+.art .avatar{align-items:end}
+.art .avatar img{height:92%;object-fit:contain;object-position:bottom;align-self:end;min-height:0}
+h1{font-size:clamp(2rem,4.6vw,3.6rem)}
+h1 strong{white-space:nowrap}
+@media(max-width:850px){.art{justify-self:center}}
+.corner{position:absolute;right:0;bottom:0;width:clamp(120px,16vw,300px);pointer-events:none;-webkit-mask-image:linear-gradient(135deg,transparent 5%,#000 45%);mask-image:linear-gradient(135deg,transparent 5%,#000 45%)}
+main{position:relative;isolation:isolate}
+section{background:none!important}
+.bg{position:absolute;top:0;right:0;z-index:-1;pointer-events:none;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 55%);mask-image:linear-gradient(90deg,transparent,#000 55%)}
+.bg .comb{animation:float 8s ease-in-out infinite alternate}
+.bg .ring{fill:none;stroke:#0dff72;stroke-width:2;filter:drop-shadow(0 0 7px #0dff72);animation:glow 4s ease-in-out infinite alternate}
+.bg .dot{fill:#0dff72;filter:drop-shadow(0 0 9px #0dff72);animation:float 4s ease-in-out infinite alternate,glow 3s ease-in-out infinite alternate}
+@keyframes float{from{translate:0 -8px}to{translate:0 8px}}
+@keyframes glow{from{opacity:.35}to{opacity:1}}
+@media(max-width:850px){.bg{opacity:.25}}
+@media(prefers-reduced-motion:reduce){.bg *{animation:none!important}}
+</style>
+</head>
+<body>
+<header class="topbar">
+<nav class="container">
+  <a class="brand" href="#home">RIAN CAT-AWAN</a>
+  <div class="navlinks" id="navLinks">
+    <a href="#about">About</a><a href="#skills">Skills</a><a href="#projects">Projects</a><a href="#education">Education</a><a href="#experience">Experience</a><a class="pill" href="#contact">Contact</a>
+  </div>
+  <button class="pill menu-btn" id="menuBtn" aria-expanded="false">Menu</button>
+</nav>
+</header>
+
+<main>
+<section class="hero" id="home">
+  <div class="container hero-grid">
+    <div>
+      <h1>Hi, I'm <strong>Rian Cat-awan</strong></h1>
+      <p class="lead">Fourth-year BS Information Technology student and aspiring IT professional interested in web development, system design, and building practical digital solutions.</p>
+      <div class="actions"><a class="btn" href="#projects">Explore my projects</a><a class="btn" href="#contact">Get in touch</a></div>
+      <div class="socials">
+        <a href="https://github.com/RianCatawan" target="_blank" rel="noopener" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
+        <a href="https://www.linkedin.com/in/rian-cat-awan-054039318/" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+      </div>
+    </div>
+    <div class="art">
+      <div class="photo"><div class="avatar"><img src="95a3f701-b53b-4310-ba1a-2aac271c18c6_removalai_preview.png" alt="Rian S. Cat-awan" onerror="this.parentElement.textContent='RC'"></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="about">
+<div class="container">
+  <div class="section-head"><h2>About me</h2><p>My background, interests, and direction as an IT student.</p></div>
+  <div class="two">
+    <div class="about-photo"><img src="db1f1632-306a-42b6-8c4b-acf3f693027f_removalai_preview.png" alt="Rian Cat-awan" onerror="this.parentElement.textContent='Add about.jpg'"></div>
+    <div class="stack">
+      <div class="card">
+        <p>I am a fourth-year Bachelor of Science in Information Technology student at Northern Bukidnon State College. Throughout my studies, I have worked on academic and development projects that helped me practice programming, database management, system analysis, and web development.</p><br>
+        <p>I value continuous learning, teamwork, and creating technology that responds to real needs. My goal is to keep improving my technical skills and prepare for a career in the information technology industry.</p>
+      </div>
+      <div class="facts">
+        <div class="fact"><strong>4th Year</strong><span>College level</span></div>
+        <div class="fact"><strong>BSIT</strong><span>Degree program</span></div>
+        <div class="fact"><strong>Web & GIS</strong><span>Project interests</span></div>
+        <div class="fact"><strong>Problem-solving</strong><span>Learning focus</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section id="skills">
+<div class="container">
+  <div class="section-head"><h2>Technical skills</h2><p>Technologies and tools I have used in coursework and project development.</p></div>
+  <div class="skills-grid">
+    <article class="card"><h3>Frontend Development</h3><div class="skill-list"><span>HTML5</span><span>CSS3</span><span>JavaScript</span><span>Responsive Design</span></div></article>
+    <article class="card"><h3>Backend & Database</h3><div class="skill-list"><span>PHP</span><span>MySQL</span><span>PostgreSQL</span><span>Supabase</span></div></article>
+    <article class="card"><h3>Tools & Technologies</h3><div class="skill-list"><span>Git</span><span>GitHub</span><span>VS Code</span><span>XAMPP</span><span>Vercel</span></div></article>
+    <article class="card"><h3>Mapping & GIS</h3><div class="skill-list"><span>Leaflet.js</span><span>OpenStreetMap</span><span>OSRM</span></div></article>
+    <article class="card"><h3>Development Practices</h3><div class="skill-list"><span>System Analysis</span><span>UI/UX Basics</span><span>Testing</span><span>Documentation</span></div></article>
+    <article class="card"><h3>Other Areas</h3><div class="skill-list"><span>IoT Fundamentals</span><span>Database Design</span><span>Research</span></div></article>
+  </div>
+</div>
+</section>
+
+<section id="projects">
+<div class="container">
+  <div class="section-head"><h2>Projects</h2><p>Systems and applications developed or explored as part of my IT learning journey.</p></div>
+  <div class="project-grid">
+    <article class="card"><div class="icon"><i class="fa-solid fa-location-dot"></i></div><h3>GeoFare</h3><p>A GIS-based habal-habal fare computation and management prototype for Manolo Fortich, Bukidnon. It uses map-based location selection and road-network distance to provide fare references.</p><small>GIS, Leaflet, OpenStreetMap, OSRM, Supabase</small></article>
+    <article class="card"><div class="icon"><i class="fa-solid fa-basketball"></i></div><h3>HoopSync Basketball</h3><p>A basketball web application concept focused on helping players coordinate games, find opponents, and manage court scheduling.</p><small>Web Development, PHP, MySQL</small></article>
+    <article class="card"><div class="icon"><i class="fa-solid fa-cloud-sun"></i></div><h3>IoT Weather Dashboard</h3><p>An academic IoT activity that collects sensor readings and displays environmental data through a web dashboard.</p><small>ESP32, DHT11, PHP, MySQL</small></article>
+    <article class="card"><div class="icon"><i class="fa-solid fa-code"></i></div><h3>Personal & Coursework Projects</h3><p>Additional exercises and prototypes involving website development, database operations, interface design, and programming fundamentals.</p><small>HTML, CSS, JavaScript, PHP</small></article>
+  </div>
+</div>
+</section>
+
+<section id="education">
+<div class="container">
+  <div class="section-head"><h2>Education</h2></div>
+  <div class="stack">
+    <article class="card"><h3>Bachelor of Science in Information Technology</h3><p>Northern Bukidnon State College</p><small>Current, fourth year</small></article>
+    <article class="card"><h3>High School</h3><p>Sankanan National High School</p><small>2016 – 2023</small></article>
+    <article class="card"><h3>Elementary</h3><p>Sankanan Elementary School</p><small>2011 – 2016</small></article>
+  </div>
+</div>
+</section>
+
+<section id="experience">
+<div class="container">
+  <div class="section-head"><h2>Experience</h2><p>Academic work and activities that shaped my skills.</p></div>
+  <div class="stack">
+    <article class="card"><h3>System Analysis & Development</h3><p>Participated in planning, designing, developing, and documenting software projects as part of IT coursework.</p><small>Academic project</small></article>
+    <article class="card"><h3>Basketball HoopMatch</h3><p>Programming work for a basketball project.</p><small>Programmer, school project</small></article>
+    <article class="card"><h3>MuscleMotive</h3><p>Programming work for the MuscleMotive project.</p><small>Programmer, school project</small></article>
+  </div>
+</div>
+</section>
+
+<section id="contact">
+<div class="container">
+  <div class="section-head"><h2>Contact me</h2><p>Interested in collaboration, opportunities, or learning more about my projects? Feel free to reach out.</p></div>
+  <div class="project-grid">
+    <div class="card">
+      <h3>Rian S. Cat-awan</h3>
+      <p>Zone 4, Sankanan, Manolo Fortich, Bukidnon</p>
+      <div class="socials">
+        <a href="https://github.com/RianCatawan" target="_blank" rel="noopener" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
+        <a href="https://www.linkedin.com/in/rian-cat-awan-054039318/" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+      </div>
+    </div>
+    <form class="card stack" id="contactForm">
+      <input id="name" placeholder="Your name" aria-label="Your name" required>
+      <input type="email" id="email" placeholder="Your email" aria-label="Your email" required>
+      <textarea id="message" placeholder="Write your message..." aria-label="Your message" required></textarea>
+      <button class="btn" type="submit">Prepare email</button>
+      <p id="formNote" role="status">Sending opens your email app with the message filled in.</p>
+    </form>
+  </div>
+  <div id="map" aria-label="Map of Zone 4, Sankanan"></div>
+</div>
+</section>
+</main>
+
+<footer>© <span id="year"></span> Rian S. Cat-awan · Personal Portfolio</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script>
+const EMAIL = 'YOUR_EMAIL_HERE'; // Replace with your email address
+const $ = id => document.getElementById(id);
+const menuBtn = $('menuBtn'), navLinks = $('navLinks');
+menuBtn.addEventListener('click', () => menuBtn.setAttribute('aria-expanded', String(navLinks.classList.toggle('open'))));
+navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+  navLinks.classList.remove('open');
+  menuBtn.setAttribute('aria-expanded', 'false');
+}));
+$('year').textContent = new Date().getFullYear();
+$('contactForm').addEventListener('submit', event => {
+  event.preventDefault();
+  if (EMAIL === 'YOUR_EMAIL_HERE') { $('formNote').textContent = 'The contact email is not set up yet.'; return; }
+  const name = $('name').value.trim();
+  const subject = encodeURIComponent('Portfolio inquiry from ' + name);
+  const body = encodeURIComponent('From: ' + name + ' (' + $('email').value.trim() + ')\n\n' + $('message').value.trim());
+  window.location.href = `mailto:${EMAIL}?subject=${subject}&body=${body}`;
+});
+// One continuous honeycomb down the whole page
+const main = document.querySelector('main');
+const bg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+bg.setAttribute('class', 'bg');
+bg.setAttribute('aria-hidden', 'true');
+main.prepend(bg);
+function drawComb() {
+  const W = Math.min(Math.max(innerWidth * 0.6, 360), 760), H = main.offsetHeight;
+  const rand = (c, r, k) => { const v = Math.sin(c * 127.1 + r * 311.7 + k * 74.7) * 43758.5453; return v - Math.floor(v); };
+  const hex = (x, y, R, cls, extra = '') => `<polygon class="${cls}" ${extra} points="${[[-1,0],[-.5,-.866],[.5,-.866],[1,0],[.5,.866],[-.5,.866]].map(([a,b]) => (x + a * R).toFixed(1) + ',' + (y + b * R).toFixed(1)).join(' ')}"/>`;
+  const fill = [0.92, 0.75, 0.5, 0.28, 0.12];
+  let comb = '', rings = '', dots = '';
+  for (let c = 0; c * 120 < W; c++) {
+    for (let r = 0; r * 138.6 < H; r++) {
+      const x = W - 50 - c * 120, y = r * 138.6 + (c % 2) * 69.3, delay = `style="animation-delay:-${(rand(c, r, 4) * 6).toFixed(1)}s"`;
+      if (rand(c, r, 1) < (fill[c] || 0.06)) comb += hex(x, y, 74, '', 'fill="url(#gr)"');
+      if (rand(c, r, 2) < 0.11) rings += hex(x, y, 74, 'ring', delay);
+      if (rand(c, r, 3) < 0.09) dots += hex(x - 80, y, 20, 'dot', delay);
+    }
+  }
+  bg.setAttribute('width', W);
+  bg.setAttribute('height', H);
+  bg.innerHTML = `<defs><linearGradient id="gr" x2="1" y2="1"><stop stop-color="#404145"/><stop offset="1" stop-color="#27282b"/></linearGradient></defs><g class="comb">${comb}</g>${rings}${dots}`;
+}
+new ResizeObserver(drawComb).observe(main);
+if (window.L) {
+  const spot = [8.314289, 124.860798];
+  const map = L.map('map', { scrollWheelZoom: false }).setView(spot, 15);
+  L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19, referrerPolicy: 'strict-origin-when-cross-origin', attribution: '&copy; OpenStreetMap contributors' }).addTo(map);
+  L.marker(spot).addTo(map).bindPopup('Zone 4, Sankanan, Manolo Fortich').openPopup();
+}
+</script>
+</body>
+</html>
